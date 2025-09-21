@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asociación Colombiana de Salud Mental</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+    
+ 
+    <div class="barra-contacto text-white">
+        <div class="container text-end py-1">
+            <span><i class="fab fa-whatsapp"></i> Whatsapp:+57 314 506-21 </span>
+        </div>
+    </div>
+
+
+    <nav class="navbar navbar-expand-lg navbar-light bg-light shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-primary" href="#">
+                <i class="fa-solid fa-heart-pulse me-2 text-danger"></i>ASOCIACIÓN COLOMBIANA DE SALUD MENTAL
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active" href="#">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">recursos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">recursos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Recursos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Más</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+
+    <section class="hero d-flex align-items-center">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-7 text-center text-md-start mb-4 mb-md-0">
+                    <h1 class="fw-bold text-primary">Bienestar y Salud Mental para Todos</h1>
+                    <p class="lead text-white">
+                        Promovemos el cuidado de la mente y el bienestar emocional en Colombia.
+                        Únete a nuestra comunidad y accede a recursos de apoyo y programas especializados.
+                    </p>
+                </div>
+   
+                <div class="col-md-5">
+                    <div class="card formulario shadow-lg border-0">
+                        <div class="card-body">
+                            <h5 class="card-title text-center mb-4">Iniciar Sesión</h5>
+                            <form id="formularioLogin" th:action="@{/iniciar_sesion}" method="post">
+                                <div class="mb-3">
+                                    <label for="correo" class="form-label" style="color: white;">Correo electrónico</label>
+                                    <input type="email" class="form-control" id="correo" name="correo" required 
+                                           style="color: white; background-color: #333;">
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label for="clave" class="form-label" style="color: white;">Contraseña</label>
+                                    <input type="password" class="form-control" id="clave" name="clave" required 
+                                           style="color: white; background-color: #333;">
+                                </div>
+                                
+                                
+                               
+                                <button type="submit" class="btn btn-primary w-100">Iniciar Sesión</button>
+                                <div class="text-center mt-3">
+                                    <a th:href="@{/recuperar_contrasena}">¿Olvidaste tu contraseña?</a>
+                                </div>
+                                <div class="text-center mt-2">
+                                    <a th:href="@{/registro}">¿No tienes cuenta? Regístrate aquí</a>
+                                </div>
+                            </form>
+
+                            <form id="formularioRegistro" style="display: none;" th:action="@{/registro}" method="post">
+                                <h5 class="card-title text-center mb-4">Crear Cuenta</h5>
+                                <div class="mb-3">
+                                    <label for="nombreCompleto" class="form-label">Nombre completo</label>
+                                    <input type="text" class="form-control" id="nombreCompleto" name="nombreCompleto" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="telefono" class="form-label">Teléfono</label>
+                                    <input type="tel" class="form-control" id="telefono" name="telefono" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="correoRegistro" class="form-label">Correo electrónico</label>
+                                    <input type="email" class="form-control" id="correoRegistro" name="correo" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="claveRegistro" class="form-label">Contraseña</label>
+                                    <input type="password" class="form-control" id="claveRegistro" name="clave" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="confirmPassword" class="form-label">Confirmar Contraseña</label>
+                                    <input type="password" class="form-control" id="confirmPassword" required>
+                                </div>
+                                <button type="submit" class="btn btn-success w-100">Registrarse</button>
+                                <div class="text-center mt-3">
+                                    <a href="#" id="mostrarLogin">¿Ya tienes cuenta? Inicia sesión aquí</a>
+                                </div>
+                            </form>
+
+             
+                            <div th:if="${error}" class="alert alert-danger mt-3" role="alert">
+                                [[${error}]]
+                            </div>
+                            <div th:if="${exito}" class="alert alert-success mt-3" role="alert">
+                                [[${exito}]]
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <

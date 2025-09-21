@@ -1,0 +1,26 @@
+<nav th:fragment="paginador" aria-label="Page navigation example">
+    <ul class="pagination justify-content-center">
+      <li class="page-item" th:classappend="${page.first}? 'disabled'">
+        <a class="page-link" th:href="@{${url}(page=0, size=${page.size})}">Primera</a>
+      </li>
+  
+      <li class="page-item" th:classappend="${page.hasPrevious()}? '' : 'disabled'">
+        <a class="page-link" th:href="@{${url}(page=${page.number - 1}, size=${page.size})}">Anterior</a>
+      </li>
+  
+      <li class="page-item" th:each="i : ${#numbers.sequence(0, page.totalPages - 1)}"
+          th:classappend="${page.number == i}? 'active'">
+        <a class="page-link" th:href="@{${url}(page=${i}, size=${page.size})}" 
+           th:text="${i + 1}">1</a>
+      </li>
+  
+      <li class="page-item" th:classappend="${page.hasNext()}? '' : 'disabled'">
+        <a class="page-link" th:href="@{${url}(page=${page.number + 1}, size=${page.size})}">Siguiente</a>
+      </li>
+  
+      <li class="page-item" th:classappend="${page.last}? 'disabled'">
+        <a class="page-link" th:href="@{${url}(page=${page.totalPages - 1}, size=${page.size})}">Última</a>
+      </li>
+    </ul>
+  </nav>
+  

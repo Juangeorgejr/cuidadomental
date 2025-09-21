@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard - Cuidado Mental</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" href="#">Asociación Colombiana de Salud Mental</a>
+            <div class="navbar-nav ms-auto">
+                <span class="navbar-text me-3">Bienvenido: [[${correo}]]</span>
+                <a class="btn btn-outline-light" th:href="@{/logout}">Cerrar Sesión</a>
+            </div>
+        </div>
+    </nav>
+
+
+    <div class="container mt-4">
+        <ul class="nav nav-tabs" id="saludTabs" role="tablist">
+            <li class="nav-item">
+                <button class="nav-link active" id="estres-tab" data-bs-toggle="tab" data-bs-target="#estres" type="button" role="tab">
+                    <i class="fas fa-spa"></i> Manejo del Estrés
+                </button>
+            </li>
+            <li class="nav-item">
+                <button class="nav-link" id="depresion-tab" data-bs-toggle="tab" data-bs-target="#depresion" type="button" role="tab">
+                    <i class="fas fa-heart"></i> Prevención de la Depresión
+                </button>
+            </li>
+            <li class="nav-item">
+                <button class="nav-link" id="sueno-tab" data-bs-toggle="tab" data-bs-target="#sueno" type="button" role="tab">
+                    <i class="fas fa-bed"></i> Higiene del Sueño
+                </button>
+            </li>
+            <li class="nav-item">
+                <button class="nav-link" id="emociones-tab" data-bs-toggle="tab" data-bs-target="#emociones" type="button" role="tab">
+                    <i class="fas fa-brain"></i> Inteligencia Emocional
+                </button>
+            </li>
+        </ul>
+
+        <div class="tab-content" id="saludTabsContent">
+            <div class="tab-pane fade show active" id="estres" role="tabpanel">
+                <h4>Manejo del Estrés</h4>
+                <p>Aprende técnicas de respiración, relajación y organización del tiempo para reducir el impacto del estrés en tu vida diaria.</p>
+            </div>
+            <div class="tab-pane fade" id="depresion" role="tabpanel">
+                <h4>Prevención de la Depresión</h4>
+                <p>La importancia de hablar sobre tus emociones, buscar apoyo profesional y mantener una red de apoyo social activa.</p>
+            </div>
+            <div class="tab-pane fade" id="sueno" role="tabpanel">
+                <h4>Higiene del Sueño</h4>
+                <p>Descubre hábitos saludables para dormir mejor: establecer rutinas, evitar pantallas antes de dormir y mantener un ambiente adecuado.</p>
+            </div>
+            <div class="tab-pane fade" id="emociones" role="tabpanel">
+                <h4>Inteligencia Emocional</h4>
+                <p>Desarrolla habilidades para reconocer, comprender y gestionar tus emociones y las de los demás de manera positiva.</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
